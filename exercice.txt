@@ -1,0 +1,20 @@
+/**#Énoncé de l'exercice : Le Nombre Mystère
+ * 
+ * Objectif:
+Écrire un programme qui choisit un **nombre entier aléatoire** dans un 
+intervalle donné et demande à l'utilisateur de le deviner en lui fournissant des 
+indices jusqu'à ce qu'il trouve la bonne réponse ou épuise ses essais.
+ 
+ 
+Essai 1 - Entrez un nombre : 50
+
+### Extensions (Niveaux bonus)
+
+* **Bonus 1 — Validation des entrées :** Gérer les saisies hors intervalle (par exemple `< 1` ou `> 100`) ou non numériques sans 
+consommer d'essai ou en avertissant clairement l'utilisateur.
+* **Bonus 2 — Choix de difficulté :** Proposer trois niveaux au démarrage :
+* *Facile* : entre 1 et 50 (8 essais)
+* *Moyen* : entre 1 et 100 (7 essais)
+* *Difficile* : entre 1 et 500 (10 essais)
+* **Bonus 3 — Rejouer :** Demander à la fin d'une partie si l'utilisateur souhaite lancer une nouvelle partie.
+ */
