@@ -106,6 +106,7 @@ Tapez 3. Difficile : entre 1 et 500 (10 essais)
 
     stdout.write('Nouvelle partie ? (o/n): ');
     answer = (stdin.readLineSync() ?? '').trim().toLowerCase();
+    print('\n');
     effacerTerminal();
   } while (answer == 'o' || answer == 'oui');
 
