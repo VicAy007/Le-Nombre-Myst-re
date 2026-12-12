@@ -5,15 +5,15 @@ void effacerTerminal() {
   stdout.write('\x1B[2J\x1B[0;0H');
 }
 
-int intervalRight = 0;
-int nbrTry = 0;
 void main() {
   bool isFound = false;
   String answer;
+  int intervalRight = 0;
+  int nbrTry = 0;
+  int nbrToFound = 0;
 
   //1.Génération : Le programme choisit au hasard un entier secret entre **1** et **100** (bornes incluses).
   Random aleatoire = Random();
-  int nbrToFound;
 
   do {
     print('\n***Bienvenue dans le jeu du Nombre Mystère !***\n');
