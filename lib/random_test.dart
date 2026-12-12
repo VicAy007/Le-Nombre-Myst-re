@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'dart:math';
 
-int intervalLeft = 0;
+void effacerTerminal() {
+  stdout.write('\x1B[2J\x1B[0;0H');
+}
+
 int intervalRight = 0;
 int nbrTry = 0;
 void main() {
@@ -10,7 +13,7 @@ void main() {
 
   //1.Génération : Le programme choisit au hasard un entier secret entre **1** et **100** (bornes incluses).
   Random aleatoire = Random();
-  int nbrToFound = aleatoire.nextInt(100);
+  int nbrToFound;
 
   do {
     print('\n***Bienvenue dans le jeu du Nombre Mystère !***\n');
@@ -22,26 +25,25 @@ Tapez 3. Difficile : entre 1 et 500 (10 essais)
     stdout.write("Veuillez choisir le niveau de difficulté: ");
     int choix = int.parse(stdin.readLineSync()!);
     print('\n');
+    effacerTerminal();
 
     switch (choix) {
       case 1:
-        intervalLeft = 1;
         intervalRight = 50;
         nbrTry = 8;
+        nbrToFound = aleatoire.nextInt(intervalRight);
         break;
 
       case 2:
-        intervalLeft = 1;
         intervalRight = 100;
         nbrTry = 7;
-
+        nbrToFound = aleatoire.nextInt(intervalRight);
         break;
 
       case 3:
-        intervalLeft = 1;
         intervalRight = 500;
         nbrTry = 10;
-
+        nbrToFound = aleatoire.nextInt(intervalRight);
         break;
 
       default:
@@ -50,7 +52,7 @@ Tapez 3. Difficile : entre 1 et 500 (10 essais)
     }
 
     print(
-      "Choisissez un nombre entre $intervalLeft et $intervalRight. Vous avez 7 essais.\n",
+      "Choisissez un nombre entre 1 et $intervalRight. Vous avez $nbrTry essais.\n",
     );
 
     //2. Boucle de jeu : L'utilisateur propose un nombre à chaque tour.
@@ -59,10 +61,13 @@ Tapez 3. Difficile : entre 1 et 500 (10 essais)
       int nbr = int.parse(stdin.readLineSync()!);
       var valueType = nbr.runtimeType.toString();
 
-      while (nbr < 1 || nbr > 100 && valueType != 'String') {
-        stdout.write('Alerte !! Choisissez un nombre entre 1 et 100: ');
+      while (nbr < 1 || nbr > intervalRight && valueType != 'String') {
+        stdout.write(
+          'Alerte !! Choisissez un nombre entre 1 et $intervalRight: ',
+        );
         nbr = int.parse(stdin.readLineSync()!);
       }
+      effacerTerminal();
 
       /**
      *  3. **Indices :** À chaque proposition incorrecte, le programme affiche :
@@ -99,7 +104,10 @@ Tapez 3. Difficile : entre 1 et 500 (10 essais)
       print('Le nombre secret était $nbrToFound');
     }
 
-    stdout.write('Nouvelle partie ? (o/n)');
+    stdout.write('Nouvelle partie ? (o/n): ');
     answer = (stdin.readLineSync() ?? '').trim().toLowerCase();
+    effacerTerminal();
   } while (answer == 'o' || answer == 'oui');
+
+  print('Merci d\'avoir joué !');
 }
