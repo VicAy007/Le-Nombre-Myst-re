@@ -8,12 +8,18 @@ void main() {
   int nbrToFound = aleatoire.nextInt(100);
 
   print('\n***Bienvenue dans le jeu du Nombre Mystère !***\n');
-  print("Choisissez un nombre entre 1 et 100. Vous avez 7 essais.");
+  print("Choisissez un nombre entre 1 et 100. Vous avez 7 essais.\n");
 
   //2. Boucle de jeu : L'utilisateur propose un nombre à chaque tour.
   for (int i = 1; i <= 7; i++) {
     stdout.write('Essaie $i - Entrer le nombre: ');
     int nbr = int.parse(stdin.readLineSync()!);
+    var valueType = nbr.runtimeType.toString();
+
+    while (nbr < 1 || nbr > 100 && valueType != 'String') {
+      stdout.write('Alerte !! Choisissez un nombre entre 1 et 100: ');
+      nbr = int.parse(stdin.readLineSync()!);
+    }
 
     /**
      *  3. **Indices :** À chaque proposition incorrecte, le programme affiche :
@@ -49,5 +55,3 @@ void main() {
     print('Le nombre secret était $nbrToFound');
   }
 }
-
-

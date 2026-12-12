@@ -1,12 +1,12 @@
 /**#Énoncé de l'exercice : Le Nombre Mystère
  * 
  * Objectif:
-Écrire un programme qui choisit un **nombre entier aléatoire** dans un 
-intervalle donné et demande à l'utilisateur de le deviner en lui fournissant des 
-indices jusqu'à ce qu'il trouve la bonne réponse ou épuise ses essais.
+Écrire un programme qui choisit un **nombre entier aléatoire** 
+dans un intervalle donné et demande à l'utilisateur de le deviner 
+en lui fournissant des indices jusqu'à ce qu'il trouve la bonne 
+réponse ou épuise ses essais.
  
- 
-Essai 1 - Entrez un nombre : 50
+
 
 ### Extensions (Niveaux bonus)
 
