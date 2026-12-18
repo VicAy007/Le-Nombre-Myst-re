@@ -98,6 +98,7 @@ Tapez 3. Difficile : entre 1 et 500 (10 essais)
     }
 
     //*Défaite : L'utilisateur n'a pas trouvé en 7 essais maximum. Afficher le nombre secret à la fin.
+
     if (isFound == false) {
       print('Défaite !\n L\'utilisateur n\'a pas trouvé le nombre secret ');
       print(isFound);
